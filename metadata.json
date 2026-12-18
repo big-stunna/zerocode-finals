@@ -1,0 +1,6 @@
+{
+  "name": "Clinicly",
+  "description": "Offline-ready doctor appointment scheduler for multi-doctor clinics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

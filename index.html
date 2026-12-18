@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinicly — Doctor Appointment Scheduler</title>
+    <meta
+      name="description"
+      content="Offline-ready doctor appointment scheduler for multi-doctor clinics."
+    />
+    <meta property="og:title" content="Clinicly — Doctor Appointment Scheduler" />
+    <meta
+      property="og:description"
+      content="Offline-ready doctor appointment scheduler for multi-doctor clinics."
+    />
+    <meta property="og:type" content="website" />
+    <link id="appFavicon" rel="icon" type="image/png" href="" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar" id="appTopbar" role="banner">
+        <div class="topbar-inner">
+          <a href="#/book" class="brand" id="brandLink" aria-label="Clinicly home">
+            <svg class="clinicly-logo" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#1F6F5C"/><g fill="#fff"><rect x="14" y="22" width="10" height="20" rx="5" opacity=".45"/><rect x="27" y="14" width="10" height="36" rx="5"/><rect x="40" y="26" width="10" height="16" rx="5" opacity=".7"/></g></svg>
+            <span class="brand-name">Clinicly</span>
+          </a>
+
+          <nav class="segmented-nav" role="tablist" aria-label="Primary views" id="primaryNav">
+            <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+            <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-tab="book" id="tabBtnBook">Book</button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="board" id="tabBtnBoard">Clinic board</button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="appointments" id="tabBtnAppointments">Appointments</button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="doctors" id="tabBtnDoctors">Doctors</button>
+          </nav>
+
+          <div class="topbar-actions">
+            <div class="live-clock" id="liveClock" aria-live="off"></div>
+            <button
+              type="button"
+              class="icon-btn"
+              id="themeToggleBtn"
+              aria-label="Toggle color theme"
+              title="Toggle dark/light mode"
+            ></button>
+            <button
+              type="button"
+              class="icon-btn"
+              id="shortcutsBtn"
+              aria-label="Keyboard shortcuts"
+              title="Keyboard shortcuts (?)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5" />
+                <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              id="settingsBtn"
+              aria-label="Clinic settings and backups"
+              aria-haspopup="dialog"
+              title="Settings"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container" id="mainContent">
+        <div id="reminderBannerRegion" class="reminder-region" aria-live="polite"></div>
+
+        <section id="viewWelcome" class="view-section welcome-page" aria-labelledby="welcomeHeadline" hidden></section>
+        <section id="viewBook" class="view-section is-active" aria-labelledby="tabBtnBook"></section>
+        <section id="viewBoard" class="view-section" aria-labelledby="tabBtnBoard" hidden></section>
+        <section id="viewAppointments" class="view-section" aria-labelledby="tabBtnAppointments" hidden></section>
+        <section id="viewDoctors" class="view-section" aria-labelledby="tabBtnDoctors" hidden></section>
+      </main>
+    </div>
+
+    <!-- Booking / Reschedule Bottom Sheet -->
+    <div id="bookingSheetBackdrop" class="sheet-backdrop" hidden>
+      <div
+        id="bookingSheet"
+        class="bottom-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheetTitle"
+      ></div>
+    </div>
+
+    <!-- Confirmation Ticket Overlay -->
+    <div id="ticketBackdrop" class="ticket-backdrop" hidden>
+      <div
+        id="ticketModal"
+        class="ticket-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ticketTitle"
+      ></div>
+    </div>
+
+    <!-- Generic Modal (Settings, Doctor Form, Confirm Dialog, Shortcuts, Find Next Available) -->
+    <div id="modalBackdrop" class="modal-backdrop" hidden>
+      <div
+        id="modalDialog"
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      ></div>
+    </div>
+
+    <!-- Patient History Side Panel -->
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden>
+      <aside
+        id="patientDrawer"
+        class="side-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawerTitle"
+      ></aside>
+    </div>
+
+    <!-- Hidden File Input for Offline JSON Import -->
+    <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+
+    <!-- Print Slip Container -->
+    <div id="printSlip" class="print-slip" aria-hidden="true"></div>
+
+    <!-- Live Toast Region -->
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
